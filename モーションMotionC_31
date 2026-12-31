@@ -640,6 +640,81 @@
       ]
     },
     {
+      "cell_type": "code",
+      "source": [
+        "hard=[i for i,n in enumerate(names) if n.startswith('Head ') or ' Hand ' in n\n",
+        "      or 'Forearm Twist' in n or 'Toes' in n]\n",
+        "easy=[i for i in range(M) if i not in hard]\n",
+        "print(len(hard),'個 / 残り',len(easy),'個')\n",
+        "for k,name in enumerate(valid_names):\n",
+        "    s=slice(ends[k],ends[k+1]); e=(y[s]-yclean[s]).abs().mean(0); b=(y[s]-baseline).abs().mean(0)\n",
+        "    print(f'\\n{name}\\n  11個 {e[hard].mean():.3f}（平均姿勢 {b[hard].mean():.3f}）  残り {e[easy].mean():.3f}（平均姿勢 {b[easy].mean():.3f}）')\n",
+        "    for i in e.argsort(descending=True)[:8].tolist(): print(f'  {e[i]:.3f} / {b[i]:.3f}  {names[i]}')"
+      ],
+      "metadata": {
+        "id": "tXDqBRqFRT_Y",
+        "outputId": "fbaa6d2b-8801-4d90-f14e-39cefcba8a1e",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        }
+      },
+      "id": "tXDqBRqFRT_Y",
+      "execution_count": 37,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "11 個 / 残り 38 個\n",
+            "\n",
+            "004_Action_sit_down\n",
+            "  11個 0.108（平均姿勢 0.291）  残り 0.070（平均姿勢 0.124）\n",
+            "  0.358 / 0.440  Right Hand In-Out\n",
+            "  0.160 / 0.035  UpperChest Twist Left-Right\n",
+            "  0.150 / 0.417  Left Forearm Twist In-Out\n",
+            "  0.148 / 0.280  Head Nod Down-Up\n",
+            "  0.145 / 0.098  Right Foot Twist In-Out\n",
+            "  0.129 / 0.333  Left Hand Down-Up\n",
+            "  0.129 / 0.119  UpperChest Left-Right\n",
+            "  0.117 / 0.036  UpperChest Front-Back\n",
+            "\n",
+            "006_Block_with_the_sword\n",
+            "  11個 0.116（平均姿勢 0.088）  残り 0.140（平均姿勢 0.177）\n",
+            "  0.444 / 0.966  UpperChest Twist Left-Right\n",
+            "  0.347 / 0.093  Head Nod Down-Up\n",
+            "  0.338 / 0.515  Right Foot Up-Down\n",
+            "  0.291 / 0.012  Left Shoulder Down-Up\n",
+            "  0.255 / 0.072  Left Upper Leg Twist In-Out\n",
+            "  0.246 / 0.294  Left Arm Front-Back\n",
+            "  0.235 / 0.145  Right Hand In-Out\n",
+            "  0.231 / 0.135  UpperChest Front-Back\n",
+            "\n",
+            "022_Punch_cross_right_2\n",
+            "  11個 0.184（平均姿勢 0.148）  残り 0.178（平均姿勢 0.265）\n",
+            "  0.893 / 1.314  Left Shoulder Front-Back\n",
+            "  0.467 / 0.180  Right Forearm Twist In-Out\n",
+            "  0.425 / 0.274  Left Shoulder Down-Up\n",
+            "  0.418 / 0.366  Right Toes Up-Down\n",
+            "  0.417 / 0.176  Left Arm Twist In-Out\n",
+            "  0.401 / 0.517  Right Forearm Stretch\n",
+            "  0.325 / 0.408  Head Turn Left-Right\n",
+            "  0.287 / 0.178  Right Shoulder Down-Up\n",
+            "\n",
+            "999_valid_Walk_zombie_forwards\n",
+            "  11個 0.280（平均姿勢 0.270）  残り 0.163（平均姿勢 0.172）\n",
+            "  0.581 / 0.434  Left Hand In-Out\n",
+            "  0.501 / 0.405  Right Foot Twist In-Out\n",
+            "  0.479 / 0.391  Head Tilt Left-Right\n",
+            "  0.468 / 0.547  UpperChest Front-Back\n",
+            "  0.423 / 0.459  Left Shoulder Front-Back\n",
+            "  0.393 / 0.459  Head Nod Down-Up\n",
+            "  0.377 / 0.364  Right Hand In-Out\n",
+            "  0.364 / 0.256  Left Hand Down-Up\n"
+          ]
+        }
+      ]
+    },
+    {
       "cell_type": "markdown",
       "id": "ffa7c89b",
       "metadata": {
